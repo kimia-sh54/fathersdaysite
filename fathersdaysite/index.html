@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آلبوم خانوادگی</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- موزیک پس‌زمینه -->
+<audio autoplay loop>
+    <source src="music.mp3" type="audio/mpeg">
+    مرورگر شما پخش صوت را پشتیبانی نمی‌کند.
+  </audio>
+
+<div class="photo-album">
+    <!-- عکس تبریک اصلی -->
+    <img id="mainPhoto" src="main.jpg" alt="تبریک">
+
+    <!-- آلبوم خانوادگی -->
+    <img src="family1.jpg" class="album-img">
+    <img src="family2.jpg" class="album-img">
+    <img src="family3.jpg" class="album-img">
+    <img src="family4.jpg" class="album-img">
+    <img src="family5.jpg" class="album-img">
+</div>
+
+<script>
+// ---------- کنترل آلبوم ----------
+const mainPhoto = document.getElementById('mainPhoto');
+const albumPhotos = document.querySelectorAll('.album-img');
+let index = 0;
+
+function showNextPhoto() {
+    albumPhotos.forEach(img => img.style.opacity = '0');
+    albumPhotos[index].style.opacity = '1';
+    index = (index + 1) % albumPhotos.length;
+}
+
+// بعد از 10 ثانیه عکس تبریک کوچک شود و آلبوم شروع شود
+setTimeout(() => {
+    mainPhoto.classList.add('small');
+    showNextPhoto();
+    setInterval(showNextPhoto, 5000);
+}, 20000);
+
+// ---------- قلب و برف ----------
+// ---------- قلب ----------
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.style.left = Math.random() * 100 + 'vw';   // موقعیت X تصادفی
+    heart.style.top = '-5vh';                         // شروع از بالای صفحه
+    heart.style.fontSize = (10 + Math.random() * 25) + 'px';  // اندازه تصادفی
+    heart.textContent = '❤️';
+    document.body.appendChild(heart);
+    heart.animate([
+        { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+        { transform: 'translateY(110vh) rotate(360deg)', opacity: 0 }
+    ], { duration: 4000 + Math.random()*3000, iterations: 1 });
+    setTimeout(() => heart.remove(), 7000);
+}
+
+// ---------- برف ----------
+function createSnow() {
+    const snow = document.createElement('div');
+    snow.className = 'snow';
+    snow.style.left = Math.random() * 100 + 'vw';    // موقعیت X تصادفی
+    snow.style.top = '-5vh';                          // شروع از بالای صفحه
+    snow.style.fontSize = (5 + Math.random() * 15) + 'px';  // اندازه تصادفی
+    snow.textContent = '❄️';
+    document.body.appendChild(snow);
+    snow.animate([
+        { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+        { transform: 'translateY(110vh) rotate(360deg)', opacity: 0.8 }
+    ], { duration: 6000 + Math.random()*4000, iterations: 1 });
+    setTimeout(() => snow.remove(), 8000);
+}
+
+// ---------- اجرای مداوم ----------
+setInterval(createHeart, 200);  // هر 0.2 ثانیه یک قلب
+setInterval(createSnow, 400);   // هر 0.4 ثانیه یک برف
+
+// تکرار
+setInterval(createHeart, 200);
+setInterval(createSnow, 400);
+</script>
+
+</body>
+</html>

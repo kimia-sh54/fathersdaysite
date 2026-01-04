@@ -1,0 +1,63 @@
+body {
+    margin: 0;
+    padding: 0;
+    background: #fce4ec;
+    overflow: hidden;
+    position: relative;
+    font-family: sans-serif;
+}
+
+.photo-album {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+}
+
+#mainPhoto {
+    width: 80%;
+    max-width: 600px;
+    border-radius: 15px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    transition: all 1s ease;
+}
+
+#mainPhoto.small {
+    width: 150px;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    transform: none;
+}
+
+.album-img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    max-width: 80%;
+    max-height: 70%;
+    border-radius: 15px;
+    border: 4px solid #ffcccb;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.4);
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.95);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+/* قلب و برف */
+.heart, .snow {
+    position: absolute;
+    z-index: 999;
+    pointer-events: none;
+}
+
+@media (max-width: 768px) {
+    #mainPhoto.small { width: 100px; top: 15px; right: 15px; }
+    .album-img { max-width: 90%; max-height: 60%; }
+}
+
+@media (max-width: 480px) {
+    #mainPhoto.small { width: 80px; top: 10px; right: 10px; }
+}
